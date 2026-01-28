@@ -1,1 +1,1 @@
-web: npm start
+git web: npm start

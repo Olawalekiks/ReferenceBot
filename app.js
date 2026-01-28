@@ -3,7 +3,7 @@ const helmet = require('helmet');
 const path = require('path');
 const { xss } = require('express-xss-sanitizer');
 const hpp = require('hpp');
-const cors = require('cors'); // Import cors
+const cors = require('cors');
 
 const logger = require('./utils/logger');
 const requestLogger = require('./utils/requestLogger');
@@ -17,29 +17,22 @@ async function createApp() {
     const app = express();
     
     // --- Global Middleware ---
-    // 1. Request Logger (first to log all requests)
     app.use(requestLogger);
-
-    // 2. Set Security HTTP Headers
     app.use(helmet());
 
-    // 3. CORS Configuration
     const corsOptions = {
-        origin: process.env.FRONTEND_URL || 'http://localhost:3000', // Allow requests from your frontend URL
+        origin: process.env.FRONTEND_URL || 'http://localhost:3000',
         methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
-        credentials: true, // Allow cookies to be sent
+        credentials: true,
         optionsSuccessStatus: 204
     };
     app.use(cors(corsOptions));
 
-    // 4. Body Parsers (read data from body into req.body)
     app.use(express.json({ limit: '10kb' }));
     app.use(express.urlencoded({ extended: true, limit: '10kb' }));
     
-    // 5. Data Sanitization against XSS (after body parsers)
     app.use(xss());
 
-    // 6. Prevent Parameter Pollution (after XSS, before routes)
     app.use(hpp({
         whitelist: [
             'responseCode',
@@ -54,7 +47,6 @@ async function createApp() {
         ]
     }));
 
-    // 7. Serve static files
     app.use(express.static(path.join(__dirname, 'public')));
 
     // --- Database Connection Test ---
@@ -66,8 +58,16 @@ async function createApp() {
         throw err;
     }
 
+    // --- Health Check Endpoint ---
+    app.get('/health', (req, res) => {
+        res.status(200).json({
+            status: 'ok',
+            message: 'Application is running',
+            timestamp: new Date().toISOString()
+        });
+    });
+
     // --- API Routes ---
-    // Apply the rate limiter to all API routes
     app.use('/api', globalLimiter);
     app.use('/api/references', referenceRoutes);
 
