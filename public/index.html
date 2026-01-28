@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reference Bot - Query & Export</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Reference Bot</h1>
+            <p>Query transaction references and export the results</p>
+        </header>
+
+        <main>
+            <!-- Query Section -->
+            <section class="card">
+                <h2>Query References</h2>
+                <div class="form-group">
+                    <label for="referenceInput">Enter Reference Number(s)</label>
+                    <textarea
+                        id="referenceInput"
+                        rows="4"
+                        placeholder="e.g., 045s, REF"
+                    ></textarea>
+                    <small>Separate multiple references with commas or new lines.</small>
+                </div>
+                <button id="queryBtn" class="btn btn-primary">Query References</button>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="card" style="display: none;">
+                <h2>Results</h2>
+                <div id="resultsContainer">
+                    <!-- Results table will be dynamically inserted here -->
+                </div>
+            </section>
+
+            <!-- Export Section -->
+            <section id="exportSection" class="card" style="display: none;">
+                <h2>Export Options</h2>
+                <div class="export-buttons">
+                    <button id="exportExcelBtn" class="btn btn-success">Export to Excel</button>
+                    <button id="exportCsvBtn" class="btn btn-success">Export to CSV</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Slack Reference Bot</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p id="loadingText">Loading...</p>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
